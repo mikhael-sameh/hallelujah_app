@@ -1,0 +1,267 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Hallelujah - The Covenant of Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e2eadf",
+                        "on-tertiary-fixed-variant": "#713714",
+                        "on-secondary-fixed-variant": "#145128",
+                        "tertiary": "#8e4d29",
+                        "surface-dim": "#d4dcd2",
+                        "surface-container-highest": "#dde5da",
+                        "outline-variant": "#bbcbba",
+                        "surface-container": "#e8f0e5",
+                        "on-background": "#161d17",
+                        "secondary-fixed-dim": "#97d59f",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2b322b",
+                        "tertiary-fixed": "#ffdbcb",
+                        "secondary-container": "#b2f2b9",
+                        "primary": "#006d32",
+                        "on-primary-container": "#005a28",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006d32",
+                        "on-secondary-fixed": "#00210a",
+                        "inverse-on-surface": "#ebf3e8",
+                        "surface": "#f4fcf0",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#b2f2b9",
+                        "background": "#f4fcf0",
+                        "primary-fixed": "#68ff94",
+                        "secondary": "#2f6a3e",
+                        "on-tertiary-fixed": "#341100",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00210a",
+                        "on-secondary-container": "#357043",
+                        "on-primary-fixed-variant": "#005224",
+                        "inverse-primary": "#47e17a",
+                        "surface-bright": "#f4fcf0",
+                        "outline": "#6c7b6c",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#dde5da",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#793d1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#161d17",
+                        "surface-container-low": "#eef6eb",
+                        "primary-fixed-dim": "#47e17a",
+                        "primary-container": "#3dd973",
+                        "tertiary-container": "#ffab7f",
+                        "tertiary-fixed-dim": "#ffb690"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "margin-desktop": "64px",
+                        "md": "24px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f4fcf0;
+            color: #161d17;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .video-gradient {
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 40%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm">
+
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-16 pb-24 min-h-screen">
+<!-- Video Player Section -->
+<section class="relative w-full aspect-video bg-black overflow-hidden group">
+<div class="absolute inset-0 flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-80" data-alt="A cinematic still of a theological lecture taking place in a modern, sunlit university hall with large windows showing lush green foliage. The speaker is gesturing towards a digital screen displaying ancient manuscripts. The lighting is soft and natural, emphasizing an atmosphere of academic flourishing and living wisdom, using the brand's signature forest-inspired palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMmx5wi9eF1J7EqGYCj0c7rvtf_S0A97Af9QN22zMtUp-UasYaUVg8S2pklXLvFZmIn570U3auGijHs-P0q76aVQMvVKQfvZ-2ZKMnNoXhOoYvOa4C9lcpO1NC8lFMsTpPgDaEVu6ObcK1_dnt0bk5TWFXF0PyuEaOUTPQV08WlGywSbEf0m14U7aIBLPQMnXRd-E7Zp_qZ_CgzpLA990zidPdOMoIb9aHEsHezxgJTVTeJx1-aO7mBkwrksNKjQ7rzaimNDDFIMYt">
+<button class="z-10 w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg hover:scale-110 active:scale-90 transition-all">
+
+</button>
+</div>
+<!-- Video Overlay Controls -->
+<div class="absolute bottom-0 left-0 w-full p-4 video-gradient flex items-center justify-between text-white">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer">pause</span>
+<div class="w-32 h-1 bg-white/30 rounded-full relative">
+<div class="absolute top-0 left-0 w-1/3 h-full bg-primary-container rounded-full"></div>
+</div>
+<span class="text-label-sm font-label-sm">12:45 / 45:00</span>
+</div>
+<span class="material-symbols-outlined cursor-pointer">fullscreen</span>
+</div>
+</section>
+<!-- Lesson Header -->
+<div class="px-margin-mobile mt-6">
+
+<h1 class="font-headline-md text-headline-md text-on-background mb-2">The Covenant of Grace</h1>
+<p class="text-on-surface-variant font-body-md text-body-md leading-relaxed">
+                Exploring the redemptive continuity of God's promise from Abraham through the fulfillment in Christ.
+            </p>
+</div>
+<!-- Progress Tracking -->
+<div class="px-margin-mobile mt-8">
+
+</div>
+<!-- Lecture Assets: PDF Downloads -->
+<section class="mt-10">
+<div class="px-margin-mobile flex justify-between items-end mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-background">PDFs</h2>
+
+</div>
+<div class="flex flex-col gap-3 px-margin-mobile">
+<!-- PDF Item -->
+<div class="flex items-center p-3 bg-white border border-outline-variant rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="ml-4 flex-1">
+<h4 class="font-label-md text-label-md text-on-surface">Detailed Study Guide.pdf</h4>
+<p class="font-label-sm text-label-sm text-outline">2.4 MB • PDF Document</p>
+</div>
+<span class="material-symbols-outlined text-outline">download</span>
+</div>
+<!-- PDF Item -->
+<div class="flex items-center p-3 bg-white border border-outline-variant rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">article</span>
+</div>
+<div class="ml-4 flex-1">
+<h4 class="font-label-md text-label-md text-on-surface">Biblical Citations.pdf</h4>
+<p class="font-label-sm text-label-sm text-outline">1.1 MB • PDF Document</p>
+</div>
+<span class="material-symbols-outlined text-outline">download</span>
+</div>
+</div>
+</section>
+<!-- Reference Images Gallery -->
+<section class="mt-10 mb-8">
+<div class="px-margin-mobile mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-background">Gallery</h2>
+</div>
+<!-- Horizontal Scroll Gallery -->
+<div class="flex gap-4 overflow-x-auto px-margin-mobile custom-scrollbar snap-x">
+<div class="flex-none w-64 snap-start">
+<div class="h-40 rounded-xl overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A detailed high-resolution image of a 17th-century theological chart illustrating the hierarchy of the covenants. The chart uses parchment-style backgrounds with intricate calligraphy and vibrant green and earthy brown ink accents, mirroring the app's organic and academic flourishing aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfqsouKnCHZzPNy8O3Sw1uJtn6MYyMaEatOnurTAjLHz1SjJ5GViUsQmTnmHhOv5KdP3UqKmJKc3n-6UqiBW53k5lhPV3EQgiYMa9sBP2FFz6STwT7uaJq7_M362wmm2wzRkfUHtI0rlJKwE7TDPyPuBpnhIoY2j6GpdUxW_G1xDiqVKYMshaq08_FKEZTTWbIPb7OqpUm59LbyA1ZCd6yrxkJZ0pPRJ3o_mDDU8NFck6mLib62zp9SJT0gdb-w-FNWion-Dks_Xf7">
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Covenantal Structure Map</p>
+</div>
+<div class="flex-none w-64 snap-start">
+<div class="h-40 rounded-xl overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An atmospheric photograph of a sun-drenched scriptorium where ancient scrolls are carefully laid out on a dark oak table. Soft dust motes dance in the light, and lush ivy is visible outside the window, evoking the brand's 'living wisdom' personality through a sophisticated, forest-inspired palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_sz7UeEz3h9dqCmu1Go75yRFZeHwjC6Gsn8UyCgbTXvdZN8r4pPS3U--6QV7SC61d_jV58uKKi0HyehKip_VUZ3PdI46lUFyjDjo58I0GDsAq_-Jo2ddAIt6CpV3-WRqLaHv7H9HNvPma_sS6mH-ZXrRzkr3S1TbSSFZuyk5l9ntr1c9pSxtr9N1WIzAEroc3XxNxt81tMkOkz9aXC8QQ2OxHpHCKBRYlFIjgzLIRC7y7FCS-3U8cdUqINN_--qX07PqwExh_1aQk">
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Historical Context: Scriptorium</p>
+</div>
+<div class="flex-none w-64 snap-start">
+<div class="h-40 rounded-xl overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Macro photography of an ancient biblical manuscript focusing on the detailed decorative initials that incorporate leaf patterns and vines in deep emerald greens and golds. The lighting is warm and directional, creating a sense of professional precision and restorative intellectual growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWcCY4LszERuL3ajOvsEVGV5vQp1sR75DPPiGJw25cJQJSr4lJZFkIt-brP86_H4ItYUMU6L1B5l-pg5LL79aCuw0vb6JN1dQSP46DtzgB_9AjkkpD5MblOsUY5_nyIAvZ9FEqmFxd2qHgEXMRGg4_p88fFs8pXh566tM-0DM9VuFt_D1UFSHKRWdxZDIgXUsmBNKtleezWuAM3ZSOML0J2ttSouotojDHftQKj7pxTmnvQttijL2817hKP-vAf8NfeDkh4q7Fmb8X">
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Manuscript Detail: Covenant Symbols</p>
+</div>
+</div>
+</section>
+<!-- Quiz Teaser -->
+<div class="px-margin-mobile mt-4">
+
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-surface-dim shadow-lg">
+<div class="flex justify-around items-center h-20 pb-safe w-full px-4 bg-surface dark:bg-surface-dim shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors active:scale-90 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary dark:text-secondary-fixed-dim relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-secondary-fixed after:rounded-full active:scale-90 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-1">Events</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors active:scale-90 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-sm text-label-sm mt-1">Quiz</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors active:scale-90 transition-transform duration-200 cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</div>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for the PDF items
+        document.querySelectorAll('.lecture-asset').forEach(item => {
+            item.addEventListener('touchstart', () => {
+                item.classList.add('scale-98');
+            });
+            item.addEventListener('touchend', () => {
+                item.classList.remove('scale-98');
+            });
+        });
+    </script>
+
+
+</body></html>
