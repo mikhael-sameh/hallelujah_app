@@ -32,12 +32,17 @@ import '../../features/learner/domain/usecases/submit_quiz_response_usecase.dart
 import '../../features/learner/domain/usecases/get_my_church_usecase.dart';
 import '../../features/learner/domain/usecases/join_church_usecase.dart';
 import '../../features/learner/domain/usecases/claim_points_usecase.dart';
+import '../../features/learner/domain/usecases/get_lesson_assets_usecase.dart';
+import '../../features/learner/domain/usecases/get_asset_url_usecase.dart';
+import '../../features/learner/domain/usecases/get_quiz_questions_usecase.dart';
 import '../../features/learner/presentation/cubit/profile_cubit.dart';
 import '../../features/learner/presentation/cubit/lessons_cubit.dart';
 import '../../features/learner/presentation/cubit/events_cubit.dart';
 import '../../features/learner/presentation/cubit/quizzes_cubit.dart';
 import '../../features/learner/presentation/cubit/church_cubit.dart';
 import '../../features/learner/presentation/cubit/points_cubit.dart';
+import '../../features/learner/presentation/cubit/lesson_content_cubit.dart';
+import '../../features/learner/presentation/cubit/active_quiz_cubit.dart';
 
 import '../../features/teacher/data/datasources/remote/teacher_remote_datasource.dart';
 import '../../features/teacher/data/repositories/teacher_repository_impl.dart';
@@ -140,6 +145,9 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(() => GetMyChurchUseCase(sl()));
   sl.registerLazySingleton(() => JoinChurchUseCase(sl()));
   sl.registerLazySingleton(() => ClaimPointsUseCase(sl()));
+  sl.registerLazySingleton(() => GetLessonAssetsUseCase(sl()));
+  sl.registerLazySingleton(() => GetAssetUrlUseCase(sl()));
+  sl.registerLazySingleton(() => GetQuizQuestionsUseCase(sl()));
 
   sl.registerFactory(() => ProfileCubit(getProfile: sl()));
   sl.registerFactory(() => LessonsCubit(getLessons: sl()));
@@ -147,6 +155,14 @@ Future<void> initDependencies() async {
   sl.registerFactory(() => QuizzesCubit(getQuizzes: sl(), submitQuizResponse: sl()));
   sl.registerFactory(() => ChurchCubit(getMyChurch: sl(), joinChurch: sl()));
   sl.registerFactory(() => PointsCubit(claimPoints: sl()));
+  sl.registerFactory(() => LessonContentCubit(
+    getLessonAssets: sl(),
+    getAssetUrl: sl(),
+  ));
+  sl.registerFactory(() => ActiveQuizCubit(
+    getQuizQuestions: sl(),
+    submitQuizResponse: sl(),
+  ));
 
   // Teacher Feature
   sl.registerLazySingleton<TeacherRemoteDataSource>(

@@ -217,7 +217,7 @@ class _LessonCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          context.push('/learner/lesson/${lesson.id}');
+          context.push('/learner/lesson/${lesson.id}', extra: lesson);
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

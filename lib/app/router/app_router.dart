@@ -17,6 +17,8 @@ import '../../features/learner/presentation/pages/learner_home_page.dart';
 import '../../features/learner/presentation/pages/learner_events_page.dart';
 import '../../features/learner/presentation/pages/learner_quizzes_page.dart';
 import '../../features/learner/presentation/pages/learner_profile_page.dart';
+import '../../features/learner/presentation/pages/lesson_content_page.dart';
+import '../../features/learner/presentation/pages/active_quiz_page.dart';
 
 import '../../features/learner/presentation/cubit/profile_cubit.dart';
 import '../../features/learner/presentation/cubit/lessons_cubit.dart';
@@ -24,6 +26,10 @@ import '../../features/learner/presentation/cubit/events_cubit.dart';
 import '../../features/learner/presentation/cubit/quizzes_cubit.dart';
 import '../../features/learner/presentation/cubit/church_cubit.dart';
 import '../../features/learner/presentation/cubit/points_cubit.dart';
+import '../../features/learner/presentation/cubit/lesson_content_cubit.dart';
+import '../../features/learner/presentation/cubit/active_quiz_cubit.dart';
+import '../../features/learner/domain/entities/lesson_entity.dart';
+import '../../features/learner/domain/entities/quiz_entity.dart';
 
 import '../../features/teacher/presentation/cubit/lesson_management_cubit.dart';
 import '../../features/teacher/presentation/cubit/learner_management_cubit.dart';
@@ -100,6 +106,36 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/signup',
       builder: (context, state) => const SignupPage(),
+    ),
+
+    // ─── Lesson Content (full-screen, no bottom nav) ─────────
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: '/learner/lesson/:id',
+      builder: (context, state) {
+        final lesson = state.extra as LessonEntity;
+        return BlocProvider(
+          create: (_) => sl<LessonContentCubit>(),
+          child: LessonContentPage(lesson: lesson),
+        );
+      },
+    ),
+
+    // ─── Active Quiz (full-screen, no bottom nav) ────────────
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: '/learner/quizzes/active/:id',
+      pageBuilder: (context, state) {
+        final quiz = state.extra as QuizEntity;
+        return MaterialPage(
+          key: state.pageKey,
+          fullscreenDialog: true,
+          child: BlocProvider(
+            create: (_) => sl<ActiveQuizCubit>(),
+            child: ActiveQuizPage(quiz: quiz),
+          ),
+        );
+      },
     ),
     
     // Redirect root to role-based path if accessed directly

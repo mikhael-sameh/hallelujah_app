@@ -140,7 +140,7 @@ class _QuizCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          context.push('/learner/quizzes/active');
+          context.push('/learner/quizzes/active/${quiz.id}', extra: quiz);
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -232,9 +232,10 @@ class _QuizCard extends StatelessWidget {
                       const Spacer(),
                       ElevatedButton(
                         onPressed: () {
-                          context
-                              .read<QuizzesCubit>()
-                              .submitQuiz(quiz.id, {'q1': 'answer'});
+                          context.push(
+                            '/learner/quizzes/active/${quiz.id}',
+                            extra: quiz,
+                          );
                         },
                         style: ElevatedButton.styleFrom(
                           minimumSize: const Size(100, 40),

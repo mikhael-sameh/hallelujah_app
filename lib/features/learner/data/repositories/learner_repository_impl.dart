@@ -1,15 +1,19 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 
 import '../../../../core/error/exception_mapper.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/utils/either.dart';
+import '../../domain/entities/asset_entity.dart';
 import '../../domain/entities/lesson_entity.dart';
 import '../../domain/entities/profile_entity.dart';
 import '../../domain/entities/event_entity.dart';
 import '../../domain/entities/quiz_entity.dart';
+import '../../domain/entities/quiz_question_entity.dart';
 import '../../domain/entities/church_entity.dart';
 import '../../domain/repositories/learner_repository.dart';
+import '../models/asset_dto.dart';
 import '../models/lesson_dto.dart';
 import '../models/profile_dto.dart';
 import '../models/event_dto.dart';
@@ -33,6 +37,11 @@ class LearnerRepositoryImpl implements LearnerRepository {
       return Right(await call());
     } on AppException catch (e) {
       return Left(ExceptionMapper.toFailure(e));
+    } on DioException catch (e) {
+      if (e.error is AppException) {
+        return Left(ExceptionMapper.toFailure(e.error as AppException));
+      }
+      return Left(UnknownFailure(e.message ?? e.toString()));
     } catch (e, st) {
       // ignore: avoid_print
       print('[LearnerRepository] Unexpected error: $e\n$st');
@@ -134,6 +143,39 @@ class LearnerRepositoryImpl implements LearnerRepository {
     });
   }
 
+  // ─── Lesson Content ────────────────────────────────────────
+
+  @override
+  Future<Result<List<AssetEntity>>> getLessonAssets(int lessonId) async {
+    return _guard(() async {
+      final dtos = await _remoteDataSource.getLessonAssets(lessonId);
+      return dtos.map(_mapAssetDto).toList();
+    });
+  }
+
+  @override
+  Future<Result<AssetUrlEntity>> getAssetUrl(int assetId) async {
+    return _guard(() async {
+      final dto = await _remoteDataSource.getAssetUrl(assetId);
+      return AssetUrlEntity(
+        url: dto.url,
+        mimeType: dto.mimeType,
+        fileSize: dto.fileSize,
+      );
+    });
+  }
+
+  // ─── Active Quiz ───────────────────────────────────────────
+
+  @override
+  Future<Result<List<QuizQuestionEntity>>> getQuizQuestions(String quizUrl) async {
+    return _guard(() async {
+      return await _remoteDataSource.getQuizJson(quizUrl);
+    });
+  }
+
+  // ─── DTO → Entity mappers ─────────────────────────────────
+
   ProfileEntity _mapProfileDto(ProfileDto dto) => ProfileEntity(
         id: dto.id,
         username: dto.username,
@@ -184,4 +226,13 @@ class LearnerRepositoryImpl implements LearnerRepository {
         name: dto.name!,
         imageUrl: dto.imageUrl,
       );
+
+  AssetEntity _mapAssetDto(AssetDto dto) => AssetEntity(
+        id: dto.id,
+        assetType: dto.assetType,
+        originalFilename: dto.originalFilename,
+        duration: dto.duration,
+        fileSize: dto.fileSize,
+      );
 }
+
